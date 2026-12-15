@@ -148,7 +148,7 @@
         } catch (e) { /* storage blocked: plain "Thank you!" */ }
     }
 
-    // Brochure: any link to brochure.php opens a popup with the short form; after it is sent the PDF shows in the popup.
+    // Brochure: any link to brochure.php opens a popup with the short form; after it is sent the PDF opens in a new tab.
     var brochureModal = null, brochureTrigger = null;
     function brochureLoad() {
         return fetch("brochure.php?fragment=1", { credentials: "same-origin" })
@@ -156,7 +156,7 @@
             .then(function (html) {
                 var body = brochureModal.querySelector(".brochure-modal-body");
                 body.innerHTML = html; // our own template from brochure.php, never visitor input
-                var first = body.querySelector("input[name=name]") || body.querySelector("iframe");
+                var first = body.querySelector("input[name=name]") || body.querySelector(".btn");
                 if (first) first.focus();
             });
     }
@@ -179,34 +179,43 @@
             brochureModal.addEventListener("click", function (e) {
                 if (e.target === brochureModal || (e.target.closest && e.target.closest(".brochure-close"))) brochureClose();
             });
-            brochureModal.addEventListener("submit", function (e) {
-                var form = e.target.closest && e.target.closest("form[data-brochure-form]");
-                if (!form) return;
-                e.preventDefault();
-                var btn = form.querySelector("button[type=submit]");
-                btn.disabled = true;
-                fetch(form.action, { method: "POST", body: new FormData(form), credentials: "same-origin" })
-                    .then(function (r) { return r.json(); })
-                    .then(function (j) {
-                        if (j.ok) return brochureLoad();
-                        var box = form.querySelector(".alert");
-                        if (!box) {
-                            box = document.createElement("div");
-                            box.className = "alert alert-danger";
-                            box.setAttribute("role", "alert");
-                            form.insertBefore(box, form.firstChild);
-                        }
-                        box.textContent = j.error || "Please check the form and try again.";
-                        btn.disabled = false;
-                    })
-                    .catch(function () { window.location.href = "brochure.php"; });
-            });
             document.addEventListener("keydown", function (e) { if (e.key === "Escape") brochureClose(); });
         }
         brochureModal.hidden = false;
         document.body.classList.add("modal-open");
         brochureLoad().catch(function () { window.location.href = "brochure.php"; });
     }
+    // Sending the form (popup or full page) saves the lead, then shows the PDF in a new tab. The tab is opened during the
+    // click itself, because browsers block a tab opened later, after the server has answered.
+    document.addEventListener("submit", function (e) {
+        var form = e.target.closest && e.target.closest("form[data-brochure-form]");
+        if (!form || !form.getAttribute("action") || !window.fetch) return;
+        e.preventDefault();
+        var btn = form.querySelector("button[type=submit]"), tab = window.open("", "_blank"), data = new FormData(form);
+        data.append("ajax", "1");
+        btn.disabled = true;
+        fetch(form.action, { method: "POST", body: data, credentials: "same-origin" })
+            .then(function (r) { return r.json(); })
+            .then(function (j) {
+                if (j.ok) {
+                    if (tab) tab.location = "brochure.php?file=view";
+                    if (brochureModal && !brochureModal.hidden) return brochureLoad();
+                    window.location.href = "brochure.php";
+                    return;
+                }
+                if (tab) tab.close();
+                var box = form.querySelector(".alert");
+                if (!box) {
+                    box = document.createElement("div");
+                    box.className = "alert alert-danger";
+                    box.setAttribute("role", "alert");
+                    form.insertBefore(box, form.firstChild);
+                }
+                box.textContent = j.error || "Please check the form and try again.";
+                btn.disabled = false;
+            })
+            .catch(function () { if (tab) tab.close(); window.location.href = "brochure.php"; });
+    });
     document.addEventListener("click", function (e) {
         var a = e.target.closest && e.target.closest('a[href="brochure.php"]');
         if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || !window.fetch) return;
@@ -229,13 +238,26 @@
             el.classList.add("in");
             io.unobserve(el);
             // once revealed, drop the classes so the element's own hover transitions work again
-            setTimeout(function () { el.classList.remove("reveal", "in"); ["--d", "--x", "--y"].forEach(function (v) { el.style.removeProperty(v); }); }, 2000);
+            setTimeout(function () { el.classList.remove("reveal", "in"); ["--d", "--x", "--y"].forEach(function (v) { el.style.removeProperty(v); }); }, 2600);
         });
     }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
 
+    // a photo hidden by the curtain (clip-path) never triggers the browser's own lazy loading, so start it here
+    var pre = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            pre.unobserve(e.target);
+            Array.prototype.forEach.call(e.target.querySelectorAll("img"), function (img) { img.loading = "eager"; });
+        });
+    }, { rootMargin: "1000px 0px" });
+
+    // slow connection: what the visitor is already reading must not vanish and animate in again
+    var late = performance.now() > 1500;
+    function seen(el) { return late && el.getBoundingClientRect().top < window.innerHeight; }
+
     Array.prototype.forEach.call(targets, function (el) {
         // skip elements nested in another reveal target, and the main header row
-        if (el.parentElement.closest(".reveal") || el.closest("header")) return;
+        if (el.parentElement.closest(".reveal") || el.closest("header") || seen(el)) return;
         // left side of a row slides in from the left, right side from the right, the middle one rises;
         // cards stacked one per row (phones) alternate
         var all = Array.prototype.slice.call(el.parentElement.children);
@@ -246,5 +268,43 @@
         el.style.setProperty("--y", side ? "0px" : "32px");
         el.classList.add("reveal");
         io.observe(el);
+        pre.observe(el);
+    });
+
+    // headings: the letters arrive one after another, then the original markup is put back
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var hio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            var h = e.target;
+            hio.unobserve(h);
+            h.classList.add("in");
+            setTimeout(function () { h.innerHTML = h._html; h.classList.remove("words", "in"); h.removeAttribute("aria-label"); }, 1000 + h.querySelectorAll(".w > span").length * 22);
+        });
+    }, { threshold: 0.3 });
+    Array.prototype.forEach.call(document.querySelectorAll("main h1, main h2"), function (h) {
+        if (h.closest(".reveal") || seen(h)) return;
+        h._html = h.innerHTML;
+        h.setAttribute("aria-label", h.textContent.trim()); // screen readers get the sentence, not single letters
+        var walk = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), nodes = [], n, i = 0;
+        while ((n = walk.nextNode())) nodes.push(n);
+        nodes.forEach(function (t) {
+            var out = document.createDocumentFragment();
+            t.data.split(/(\s+)/).forEach(function (word) {
+                if (!word.trim()) { out.appendChild(document.createTextNode(word)); return; }
+                var w = document.createElement("span");
+                w.className = "w";
+                word.split("").forEach(function (c) {
+                    var letter = document.createElement("span");
+                    letter.textContent = c;
+                    letter.style.transitionDelay = i++ * 22 + "ms";
+                    w.appendChild(letter);
+                });
+                out.appendChild(w);
+            });
+            t.parentNode.replaceChild(out, t);
+        });
+        h.classList.add("words");
+        hio.observe(h);
     });
 })();

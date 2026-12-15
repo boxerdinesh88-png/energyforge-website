@@ -458,3 +458,106 @@ main{overflow-x:clip}
 .ef-sec.alt::before{background:url(../images/bg-rig.svg) left -110px bottom -10px/600px no-repeat,url(../images/bg-process.svg) right -260px top 10px/700px no-repeat}
 @media (max-width:980px){.ef-sec::before{background-size:440px;background-position:right -110px top 10px}.ef-sec.alt::before{background:url(../images/bg-rig.svg) left -70px bottom -6px/360px no-repeat}}
 @media print{.ef-sec::before{content:none}}
+
+/* premium motion. All of it is switched off for visitors who ask for reduced motion */
+.ef-fig,.hx-photos>*{overflow:hidden}
+.hx-tile{position:relative;transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s cubic-bezier(.16,1,.3,1)}
+.hx-tile::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.hx-tile:hover::after,.hx-tile:focus-visible::after{transform:scaleX(1)}
+.hx-tile:hover,.ef-card:hover{box-shadow:0 16px 36px rgba(43,46,77,.14)}
+.ef-card{transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s cubic-bezier(.16,1,.3,1),border-color .35s}
+@media (prefers-reduced-motion:no-preference){
+  .words .w{display:inline-block;white-space:nowrap}
+  .words .w>span{display:inline-block;opacity:0;transform:translateX(22px);transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+  .words.in .w>span{opacity:1;transform:none}
+  .ef-fig img,.hx-tile img{transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
+  .ef-fig:hover img,.hx-tile:hover img{transform:scale(1.06)}
+  .hx-tile:hover,.ef-card:hover{transform:translateY(-5px)}
+  .reveal.ef-fig img,.reveal .ef-fig img,.reveal.hx-tile img{clip-path:inset(100% 0 0 0);transform:scale(1.18);transition:clip-path 1.3s cubic-bezier(.65,0,.15,1) var(--d,0s),transform 1.9s cubic-bezier(.16,1,.3,1) var(--d,0s)}
+  .reveal.in.ef-fig img,.reveal.in .ef-fig img,.reveal.in.hx-tile img{clip-path:inset(0);transform:none}
+  .ef-steps li::after{transform-origin:left;transition:transform .8s ease .7s}
+  .ef-steps li.reveal:not(.in)::after{transform:scaleX(0)}
+  .ef-hero .ef-wrap>:not(h1),.ef-pagehero .ef-wrap>:not(h1){animation:ef-up 1.1s cubic-bezier(.16,1,.3,1) .15s backwards}
+  .ef-hero .ef-lead,.ef-pagehero .ef-lead{animation-delay:.45s!important}
+  .ef-hero .ef-cta,.ef-pagehero .ef-cta{animation-delay:.65s!important}
+  @keyframes ef-up{from{opacity:0;transform:translateY(26px)}}
+}
+
+/* section labels: a pill with a slowly turning gear */
+main .ef-eyebrow{display:table;padding:6px 16px 6px 12px;border-radius:99px;background:rgba(218,169,77,.14);margin-bottom:14px}
+main .ef-band .ef-eyebrow{background:rgba(218,169,77,.18)}
+main .ef-eyebrow::before,main .ef-process .ef-eyebrow::before{content:"\f013";font:normal 15px/1 FontAwesome;display:inline-block;width:auto;height:auto;background:none;margin-right:8px;letter-spacing:0;vertical-align:-1px}
+main .ef-process .ef-eyebrow{margin-left:auto;margin-right:auto}
+main .ef-process .ef-eyebrow::after{content:none}
+/* main buttons carry an arrow that moves on hover */
+.btn-o::after{content:"\f061";font:normal 13px/1 FontAwesome;display:inline-block;margin-left:10px;transition:transform .4s cubic-bezier(.16,1,.3,1)}
+.btn-o:hover::after{transform:translateX(5px)}
+/* running band of what we make (home) */
+.ef-ticker{overflow:hidden;background:#daa94d;color:#2b2e4d;padding:18px 0}
+.ef-ticker div{display:flex;width:max-content}
+.ef-ticker span{font-weight:700;font-size:clamp(1.05rem,1.8vw,1.5rem);white-space:nowrap;padding-right:34px}
+.ef-ticker span::before{content:"\f013";font:normal .85em/1 FontAwesome;display:inline-block;margin-right:34px}
+@media (prefers-reduced-motion:no-preference){
+  main .ef-eyebrow::before,.ef-ticker span::before{animation:ef-spin 9s linear infinite}
+  .ef-ticker div{animation:ef-run 60s linear infinite}
+  .ef-ticker:hover div{animation-play-state:paused}
+  @keyframes ef-spin{to{transform:rotate(1turn)}}
+  @keyframes ef-run{to{transform:translateX(-50%)}}
+}
+
+/* icon cards: filled gold icon, number in the corner, soft corners */
+.hx-pillars,.ef-checks{counter-reset:card}
+.hx-pillars>div,.ef-checks .ef-card{position:relative;counter-increment:card;text-align:left;border-radius:18px;padding:28px 26px}
+.hx-pillars>div::after,.ef-checks .ef-card::after{content:counter(card,decimal-leading-zero) ".";position:absolute;top:34px;right:26px;font-size:1.25rem;font-weight:700;color:#2b2e4d;opacity:.4;transition:opacity .35s,color .35s}
+.hx-pillars>div:hover::after,.ef-checks .ef-card:hover::after{opacity:1;color:#9a6b1c}
+.hx-icon{width:62px;height:62px;font-size:1.6rem;background:#daa94d;border-color:#daa94d;color:#2b2e4d;margin-bottom:18px;transition:background-color .35s,color .35s,transform .6s cubic-bezier(.16,1,.3,1)}
+.hx-pillars>div:hover .hx-icon,.ef-checks .ef-card:hover .hx-icon{background:#2b2e4d;border-color:#2b2e4d;color:#daa94d;transform:rotateY(180deg)}
+main .ef-card,.hx-tile,.sw-card,.hx-shot-card,.ef-steps li{border-radius:18px}
+main .ef-fig,.ef-fig img{border-radius:18px}
+main .ef-card-img img{border-radius:17px 17px 0 0}
+.btn-o,.btn-g,.btn,.ef-form button,.ef-contact-card .ef-form button,.ef-actions a{border-radius:99px}
+.btn-o,.btn-g{padding:13px 26px}
+main .ef-process .ef-eyebrow{display:block;width:fit-content}
+main .ef-card{border-top:1px solid var(--line)}
+main .ef-card:hover{border-color:var(--accent)}
+
+/* footer: large faint wordmark behind, gold rule under headings, links step aside on hover */
+.ef-foot{position:relative;overflow:hidden;padding-top:72px;background:repeating-linear-gradient(118deg,rgba(255,255,255,.022) 0 1px,transparent 1px 46px),#2b2e4d}
+.ef-foot>.ef-wrap{position:relative;z-index:1}
+.ef-foot-grid{gap:40px}
+.ef-foot h3{position:relative;font-size:20px;padding-bottom:12px;margin-bottom:20px}
+.ef-foot h3::after{content:"";position:absolute;left:0;bottom:0;width:24px;height:3px;border-radius:3px;background:#daa94d;transition:width .5s cubic-bezier(.16,1,.3,1)}
+.ef-foot-grid>div:hover h3::after{width:56px}
+.ef-foot li{margin-bottom:12px}
+.ef-foot li a{display:inline-block;transition:color .3s,transform .4s cubic-bezier(.16,1,.3,1)}
+.ef-foot-grid ul:not(.ef-foot-contact) a:hover{transform:translateX(7px)}
+.ef-foot-contact li{display:flex;align-items:center;gap:12px}
+.ef-foot-contact .fa{flex:none;width:40px;height:40px;line-height:38px;text-align:center;border:1px solid rgba(218,169,77,.6);border-radius:50%;color:#daa94d;font-size:16px;transition:background-color .35s,color .35s}
+.ef-foot-contact li:hover .fa{background:#daa94d;color:#2b2e4d}
+.ef-foot-mark{position:absolute;left:0;right:0;bottom:-.2em;text-align:center;font-weight:800;font-size:17.5vw;line-height:1;letter-spacing:-.04em;white-space:nowrap;color:rgba(255,255,255,.055);pointer-events:none;user-select:none}
+.ef-foot .ef-copy{margin-top:96px;padding:26px 22px;border-top:1px solid rgba(255,255,255,.14);text-align:center}
+.cd-top{position:fixed;right:24px;bottom:24px;z-index:40;width:50px;height:50px;line-height:48px;border-radius:50%;text-align:center;font-size:18px;background:#daa94d;color:#2b2e4d;border:1px solid #daa94d;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .35s,visibility .35s,transform .45s cubic-bezier(.16,1,.3,1),background-color .35s,color .35s}
+.cd-top.cd-is-visible{opacity:1;visibility:visible;transform:none}
+.cd-top:hover,.cd-top:focus-visible{background:#2b2e4d;color:#daa94d}
+@media (max-width:560px){.ef-foot .ef-copy{margin-top:56px}.cd-top{right:16px;bottom:16px;width:44px;height:44px;line-height:42px}}
+@media print{.cd-top{display:none}}
+
+/* company profile: short form in a popup (js/pro.js) or on its own page */
+.brochure-modal{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(27,29,52,.72);backdrop-filter:blur(4px)}
+.brochure-modal[hidden]{display:none}
+.brochure-dialog,.brochure-card{position:relative;width:100%;max-width:560px;margin:0 auto;padding:38px;background:#fff;color:var(--ink);border-radius:18px;border-top:5px solid #daa94d;box-shadow:0 24px 60px rgba(27,29,52,.28)}
+.brochure-dialog{max-height:92vh;overflow-y:auto}
+.brochure-close{position:absolute;top:14px;right:14px;width:40px;height:40px;border:0;border-radius:50%;background:var(--paper);color:#2b2e4d;font-size:16px;cursor:pointer;transition:background-color .35s,color .35s}
+.brochure-close:hover,.brochure-close:focus-visible{background:#2b2e4d;color:#fff}
+.brochure-dialog h2,.brochure-card h2{margin:8px 0 10px;font-size:1.7rem}
+.brochure-form form{display:grid;gap:16px;margin-top:20px}
+.brochure-form label{font-weight:600;font-size:15px;margin:0}
+.brochure-form .form-control{height:50px;margin-top:6px;border-radius:8px;font-size:16px}
+.brochure-form .btn{justify-self:start;margin-top:4px}
+.brochure-form .msg-privacy{margin:0;font-size:14px;color:var(--muted)}
+.brochure-form .form-control:focus{outline:0;border-color:#2b2e4d;box-shadow:0 0 0 3px rgba(218,169,77,.4)}
+.brochure-dialog .eyebrow,.brochure-card .eyebrow{color:#9a6b1c;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.brochure-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+body.modal-open{overflow:hidden}
+@media (prefers-reduced-motion:no-preference){.brochure-modal:not([hidden]) .brochure-dialog{animation:ef-up .7s cubic-bezier(.16,1,.3,1)}}
+@media (max-width:560px){.brochure-dialog,.brochure-card{padding:32px 20px 26px}}
