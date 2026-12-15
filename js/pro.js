@@ -9,6 +9,18 @@
         onScroll();
     }
 
+    // Back-to-top button: the ring around the rig fills as the page is read.
+    var topBtn = document.querySelector(".cd-top");
+    if (topBtn) {
+        var fill = function () {
+            var max = document.documentElement.scrollHeight - window.innerHeight;
+            topBtn.style.setProperty("--p", max > 0 ? Math.min(100, window.scrollY / max * 100) : 0);
+        };
+        window.addEventListener("scroll", fill, { passive: true });
+        window.addEventListener("resize", fill);
+        fill();
+    }
+
     // Highlight the menu item for the current page (the HTML hardcodes Home on every page).
     var page = location.pathname.split("/").pop() || "index.html";
     var menu = document.querySelector("ul.main-menu");
