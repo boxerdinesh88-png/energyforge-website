@@ -534,12 +534,13 @@ main .ef-card:hover{border-color:var(--accent)}
 .ef-foot-contact li{display:flex;align-items:center;gap:12px}
 .ef-foot-contact .fa{flex:none;width:40px;height:40px;line-height:38px;text-align:center;border:1px solid rgba(218,169,77,.6);border-radius:50%;color:#daa94d;font-size:16px;transition:background-color .35s,color .35s}
 .ef-foot-contact li:hover .fa{background:#daa94d;color:#2b2e4d}
-.ef-foot-mark{position:absolute;left:0;right:0;bottom:-.2em;text-align:center;font-weight:800;font-size:17.5vw;line-height:1;letter-spacing:-.04em;white-space:nowrap;color:rgba(255,255,255,.055);pointer-events:none;user-select:none}
-.ef-foot .ef-copy{margin-top:96px;padding:26px 22px;border-top:1px solid rgba(255,255,255,.14);text-align:center}
+.ef-foot-mark{margin-top:44px;pointer-events:none;user-select:none}
+.ef-foot-mark svg{display:block;width:100%;height:auto;font:800 150px/1 "Segoe UI",Roboto,Arial,sans-serif;fill:rgba(255,255,255,.09)}
+.ef-foot .ef-copy{margin-top:30px;padding:24px 22px;border-top:1px solid rgba(255,255,255,.14);text-align:center}
 .cd-top{position:fixed;right:24px;bottom:24px;z-index:40;width:50px;height:50px;line-height:48px;border-radius:50%;text-align:center;font-size:18px;background:#daa94d;color:#2b2e4d;border:1px solid #daa94d;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .35s,visibility .35s,transform .45s cubic-bezier(.16,1,.3,1),background-color .35s,color .35s}
 .cd-top.cd-is-visible{opacity:1;visibility:visible;transform:none}
 .cd-top:hover,.cd-top:focus-visible{background:#2b2e4d;color:#daa94d}
-@media (max-width:560px){.ef-foot .ef-copy{margin-top:56px}.cd-top{right:16px;bottom:16px;width:44px;height:44px;line-height:42px}}
+@media (max-width:560px){.ef-foot .ef-copy{margin-top:22px;padding-right:70px;padding-left:70px}.cd-top{right:16px;bottom:16px;width:44px;height:44px;line-height:42px}}
 @media print{.cd-top{display:none}}
 
 /* company profile: short form in a popup (js/pro.js) or on its own page */
