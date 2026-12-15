@@ -32,9 +32,7 @@ p{margin:0 0 1em}
 .ef-actions{display:flex;align-items:center;gap:10px;padding-left:22px;border-left:1px solid rgba(255,255,255,.2)}
 .ef-actions a{padding:10px 16px;border:1px solid var(--accent);border-radius:4px;font-weight:600}
 .ef-actions .ef-emp{color:#fff;border-color:rgba(255,255,255,.45)}
-.ef-actions .ef-emp:hover{color:#2b2e4d;background:#fff;border-color:#fff}
 .ef-actions .ef-send{color:#2b2e4d;background:var(--accent)}
-.ef-actions .ef-send:hover{color:#2b2e4d;background:#e9bf6c}
 .ef-top a:focus-visible,.ef-menu-t:focus-visible + .ef-burger{outline:2px solid #fff;outline-offset:2px}
 @media (max-width:1180px){
   .ef-menu-t{display:block}
@@ -55,8 +53,8 @@ p{margin:0 0 1em}
 .ef-lead{font-size:1.15rem;max-width:680px;color:#c6ced8}
 .ef-cta{margin:26px 0 28px}
 .btn-o,.btn-g{display:inline-block;padding:12px 22px;border-radius:4px;text-decoration:none;font-weight:600;margin:0 10px 10px 0}
-.btn-o{background:var(--accent);color:#fff}.btn-o:hover{background:var(--accent-d);color:#fff}
-.btn-g{border:1px solid #4a5361;color:#fff}.btn-g:hover{border-color:#fff;color:#fff}
+.btn-o{background:var(--accent);color:#fff}
+.btn-g{border:1px solid #4a5361;color:#fff}
 .ef-facts{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px 26px;font-size:.92rem;color:#aeb7c3}
 .ef-facts li:before{content:"- ";color:var(--accent);font-weight:700}
 .ef-banner{background:var(--ink);color:#fff;padding:52px 0 44px;border-bottom:3px solid var(--accent)}
@@ -90,7 +88,6 @@ p{margin:0 0 1em}
 .ef-form input,.ef-form select,.ef-form textarea{width:100%;padding:10px 12px;border:1px solid #c9d0d9;border-radius:4px;font:inherit;background:#fff}
 .ef-form textarea{min-height:140px}
 .ef-form button{background:var(--accent);color:#fff;border:0;padding:12px 26px;border-radius:4px;font:inherit;font-weight:600;cursor:pointer}
-.ef-form button:hover{background:var(--accent-d)}
 .ef-alert{padding:12px 16px;border-radius:4px;margin-bottom:18px}
 .ef-alert.ok{background:#e9f6ec;border:1px solid #9fd3ad;color:#1f5d2f}
 .ef-alert.err{background:#fdecea;border:1px solid #f1a9a0;color:#8a1f14}
@@ -154,7 +151,7 @@ textarea.form-control{min-height:110px}
 .file-name{font-weight:600}
 .hp-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .btn{display:inline-block;padding:11px 22px;border-radius:4px;font:inherit;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer}
-.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}.btn-primary:hover{background:var(--accent-d);color:#fff}
+.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
 .btn-default{background:#fff;color:var(--ink);border-color:#c9d0d9}
 .btn-lg{padding:13px 28px;font-size:1.02rem}
 .svc-list{padding-left:20px;color:#2f3742}.svc-list li{margin-bottom:6px}
@@ -316,7 +313,6 @@ p.sw-desc,p.sw-cap{margin:0}
 .ef-foot{background:#2b2e4d;color:#dfe2ec}
 .ef-foot a:hover{color:#daa94d}
 .btn-o{background:#daa94d;color:#2b2e4d;border-color:#daa94d}
-.btn-o:hover{background:#c8963b;color:#2b2e4d}
 .ef-kicker,.ef-eyebrow{color:#9a6b1c}
 /* hero banners: same height on every page. Home (.ef-hero) is one full-width photo;
    inner pages (.ef-pagehero) have the text on a blurred, tinted copy of the photo and the sharp photo on the right.
@@ -403,3 +399,15 @@ img[src*="ef-fabrication-welding"]{object-position:center 92%!important}
 /* FlowTrace product logo (vector) */
 img.ft-logo,.sw-card img.ft-logo{display:block;width:250px;max-width:100%;height:auto;aspect-ratio:461/140!important;object-fit:contain;margin:4px 0 14px}
 #flowtrace .ft-logo{width:300px;margin-bottom:24px}
+
+/* buttons: hover swaps the theme colours, never an underline.
+   On white: gold or outline -> navy. On navy (hero, bands, header): gold -> white, outline -> gold */
+.btn-o,.btn-g,.btn,.ef-form button,.ef-actions a{transition:background-color .2s,color .2s,border-color .2s}
+.btn-o,.btn-g,.btn,.ef-actions a,.hx-tile,.sw-card{text-decoration:none!important}
+.btn-o{border:1px solid #daa94d}
+.btn-primary,.ef-form button{color:#2b2e4d}
+.btn-g.on-light{color:var(--ink);border-color:#c9d0d9}
+.btn-o:hover,.btn-o:focus-visible,.btn-g.on-light:hover,.btn-g.on-light:focus-visible,.btn-primary:hover,.btn-primary:focus-visible,.btn-default:hover,.btn-default:focus-visible,.ef-form button:not([disabled]):hover,.ef-form button:focus-visible{background:#2b2e4d;border-color:#2b2e4d;color:#fff}
+.ef-hero .btn-o:hover,.ef-hero .btn-o:focus-visible,.ef-pagehero .btn-o:hover,.ef-pagehero .btn-o:focus-visible,.ef-band .btn-o:hover,.ef-band .btn-o:focus-visible,.ef-actions .ef-send:hover,.ef-actions .ef-send:focus-visible{background:#fff;border-color:#fff;color:#2b2e4d}
+.btn-g:not(.on-light):hover,.btn-g:not(.on-light):focus-visible,.ef-actions .ef-emp:hover,.ef-actions .ef-emp:focus-visible{background:#daa94d;border-color:#daa94d;color:#2b2e4d}
+.ef-form button[disabled]:hover{background:var(--accent)}
