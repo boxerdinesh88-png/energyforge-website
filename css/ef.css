@@ -411,3 +411,11 @@ img.ft-logo,.sw-card img.ft-logo{display:block;width:250px;max-width:100%;height
 .ef-hero .btn-o:hover,.ef-hero .btn-o:focus-visible,.ef-pagehero .btn-o:hover,.ef-pagehero .btn-o:focus-visible,.ef-band .btn-o:hover,.ef-band .btn-o:focus-visible,.ef-actions .ef-send:hover,.ef-actions .ef-send:focus-visible{background:#fff;border-color:#fff;color:#2b2e4d}
 .btn-g:not(.on-light):hover,.btn-g:not(.on-light):focus-visible,.ef-actions .ef-emp:hover,.ef-actions .ef-emp:focus-visible{background:#daa94d;border-color:#daa94d;color:#2b2e4d}
 .ef-form button[disabled]:hover{background:var(--accent)}
+
+/* cards slide into view on scroll: left ones from the left, right ones from the right (js/pro.js) */
+main{overflow-x:clip}
+@media (prefers-reduced-motion:no-preference){
+  .reveal{opacity:0;transform:translate(var(--x,0),var(--y,0));transition:opacity .7s ease var(--d,0s),transform .7s cubic-bezier(.2,.7,.3,1) var(--d,0s)!important}
+  .reveal.in{opacity:1;transform:none}
+}
+@media print{.reveal{opacity:1!important;transform:none!important}}

@@ -1,4 +1,4 @@
-/* Sticky-header shadow + scroll-reveal animations (styles in css/pro.css). */
+/* Sticky-header shadow + scroll-reveal animations (styles in css/ef.css). */
 (function () {
     "use strict";
 
@@ -218,9 +218,8 @@
     if (!("IntersectionObserver" in window)) return;
 
     var targets = document.querySelectorAll(
-        ".company-details, .company-image, .md-card, .section-title, " +
-        ".row.services-other > div[class*='col-'], .contact-box, .widget, .strength-tile, " +
-        "main .container > .row:not(.company):not(.ceo):not(.services-other), .vision li"
+        "main .ef-card, main .hx-tile, main .sw-card, main .hx-shot-card, main .hx-pillars > div, main .ef-steps > li, " +
+        "main .hx-logo-item, main .ef-gallery > *, main .hx-photos > *, main .job, main .blog-grid > *, main .ef-split > *, main .hx-two > *"
     );
 
     var io = new IntersectionObserver(function (entries) {
@@ -230,15 +229,21 @@
             el.classList.add("in");
             io.unobserve(el);
             // once revealed, drop the classes so the element's own hover transitions work again
-            setTimeout(function () { el.classList.remove("reveal", "in"); el.style.removeProperty("--d"); }, 1500);
+            setTimeout(function () { el.classList.remove("reveal", "in"); ["--d", "--x", "--y"].forEach(function (v) { el.style.removeProperty(v); }); }, 1500);
         });
     }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
 
     Array.prototype.forEach.call(targets, function (el) {
         // skip elements nested in another reveal target, and the main header row
         if (el.parentElement.closest(".reveal") || el.closest("header")) return;
-        var siblings = Array.prototype.filter.call(el.parentElement.children, function (s) { return s.matches && s.matches(el.tagName); });
-        el.style.setProperty("--d", Math.min(siblings.indexOf(el), 6) * 90 + "ms"); // stagger cards/list items
+        // left side of a row slides in from the left, right side from the right, the middle one rises;
+        // cards stacked one per row (phones) alternate
+        var all = Array.prototype.slice.call(el.parentElement.children);
+        var row = all.filter(function (s) { return s.offsetTop < el.offsetTop + el.offsetHeight && s.offsetTop + s.offsetHeight > el.offsetTop; });
+        var at = row.indexOf(el), side = row.length > 1 ? Math.sign(at - (row.length - 1) / 2) : (all.indexOf(el) % 2 ? 1 : -1);
+        el.style.setProperty("--d", Math.min(at, 6) * 90 + "ms");
+        el.style.setProperty("--x", side * 60 + "px");
+        el.style.setProperty("--y", side ? "0px" : "40px");
         el.classList.add("reveal");
         io.observe(el);
     });
