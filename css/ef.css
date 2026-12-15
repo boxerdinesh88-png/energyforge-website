@@ -415,7 +415,35 @@ img.ft-logo,.sw-card img.ft-logo{display:block;width:250px;max-width:100%;height
 /* cards slide into view on scroll: left ones from the left, right ones from the right (js/pro.js) */
 main{overflow-x:clip}
 @media (prefers-reduced-motion:no-preference){
-  .reveal{opacity:0;transform:translate(var(--x,0),var(--y,0));transition:opacity .7s ease var(--d,0s),transform .7s cubic-bezier(.2,.7,.3,1) var(--d,0s)!important}
+  .reveal{opacity:0;transform:translate(var(--x,0),var(--y,0));transition:opacity 1s cubic-bezier(.16,1,.3,1) var(--d,0s),transform 1.2s cubic-bezier(.16,1,.3,1) var(--d,0s)!important;will-change:opacity,transform}
   .reveal.in{opacity:1;transform:none}
 }
 @media print{.reveal{opacity:1!important;transform:none!important}}
+
+/* contact page: navy details panel beside a raised form card, then the icon checklist */
+.ef-contact-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px;align-items:stretch;margin-top:32px}
+.ef-contact-panel,.ef-contact-card{border-radius:12px;padding:34px}
+.ef-contact-panel{background:#2b2e4d;color:#fff;border-bottom:4px solid var(--accent)}
+.ef-contact-panel h3{color:#fff}
+.ef-contact-panel dl{margin:26px 0 0;display:grid;gap:26px}
+.ef-contact-panel dl>div{position:relative;padding-left:62px;min-height:44px}
+.ef-contact-panel dt{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.ef-contact-panel dt .fa{position:absolute;left:0;top:0;width:44px;height:44px;line-height:42px;text-align:center;font-size:18px;border:1px solid var(--accent);border-radius:50%}
+.ef-contact-panel dd{margin:0;font-size:16px;line-height:1.65;overflow-wrap:anywhere}
+.ef-contact-panel a{color:#fff;text-decoration:none;transition:color .2s}
+.ef-contact-panel a:hover{color:var(--accent)}
+.ef-contact-card{background:#fff;border:1px solid var(--line);box-shadow:0 18px 44px rgba(43,46,77,.1)}
+.ef-contact-card .ef-form{margin-top:22px;gap:20px}
+.ef-contact-card .ef-form input,.ef-contact-card .ef-form select,.ef-contact-card .ef-form textarea{padding:12px 14px;border-radius:8px;font-size:16px}
+.ef-contact-card .ef-form input,.ef-contact-card .ef-form select{height:50px}
+.ef-form input:focus,.ef-form select:focus,.ef-form textarea:focus{outline:0;border-color:#2b2e4d;box-shadow:0 0 0 3px rgba(218,169,77,.4)}
+.ef-form ::placeholder{color:#667085;opacity:1}
+.ef-checks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:28px}
+.ef-checks .ef-card{border-radius:12px;border-top:1px solid var(--line);padding:26px 22px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.ef-checks .ef-card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 12px 28px rgba(43,46,77,.12)}
+@media (max-width:980px){.ef-checks{grid-template-columns:1fr 1fr}.ef-contact-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.ef-checks{grid-template-columns:1fr}.ef-contact-panel,.ef-contact-card{padding:24px 20px}}
+
+/* one calm easing for every hover */
+.btn-o,.btn-g,.btn,.ef-form button,.ef-actions a{transition-duration:.35s}
+.hx-pillars>div,.hx-icon,.sw-card,.ef-steps li,.ef-checks .ef-card{transition-duration:.45s;transition-timing-function:cubic-bezier(.16,1,.3,1)}

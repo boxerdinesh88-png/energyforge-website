@@ -219,7 +219,7 @@
 
     var targets = document.querySelectorAll(
         "main .ef-card, main .hx-tile, main .sw-card, main .hx-shot-card, main .hx-pillars > div, main .ef-steps > li, " +
-        "main .hx-logo-item, main .ef-gallery > *, main .hx-photos > *, main .job, main .blog-grid > *, main .ef-split > *, main .hx-two > *"
+        "main .hx-logo-item, main .ef-gallery > *, main .hx-photos > *, main .job, main .blog-grid > *, main .ef-split > *, main .hx-two > *, main .ef-contact-grid > *"
     );
 
     var io = new IntersectionObserver(function (entries) {
@@ -229,7 +229,7 @@
             el.classList.add("in");
             io.unobserve(el);
             // once revealed, drop the classes so the element's own hover transitions work again
-            setTimeout(function () { el.classList.remove("reveal", "in"); ["--d", "--x", "--y"].forEach(function (v) { el.style.removeProperty(v); }); }, 1500);
+            setTimeout(function () { el.classList.remove("reveal", "in"); ["--d", "--x", "--y"].forEach(function (v) { el.style.removeProperty(v); }); }, 2000);
         });
     }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
 
@@ -242,8 +242,8 @@
         var row = all.filter(function (s) { return s.offsetTop < el.offsetTop + el.offsetHeight && s.offsetTop + s.offsetHeight > el.offsetTop; });
         var at = row.indexOf(el), side = row.length > 1 ? Math.sign(at - (row.length - 1) / 2) : (all.indexOf(el) % 2 ? 1 : -1);
         el.style.setProperty("--d", Math.min(at, 6) * 90 + "ms");
-        el.style.setProperty("--x", side * 60 + "px");
-        el.style.setProperty("--y", side ? "0px" : "40px");
+        el.style.setProperty("--x", side * 44 + "px");
+        el.style.setProperty("--y", side ? "0px" : "32px");
         el.classList.add("reveal");
         io.observe(el);
     });
