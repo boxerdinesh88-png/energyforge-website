@@ -411,3 +411,6 @@ main .hx-tile-desc,main .sw-desc,main .ef-list li,main .svc-list li,.ef-foot p{t
 .ef-process .ef-note{margin-left:auto;margin-right:auto}
 /* the welder is at the bottom of this tall photo */
 img[src*="ef-fabrication-welding"]{object-position:center 92%!important}
+/* FlowTrace product logo (vector) */
+img.ft-logo,.sw-card img.ft-logo{display:block;width:250px;max-width:100%;height:auto;aspect-ratio:461/140!important;object-fit:contain;margin:4px 0 14px}
+#flowtrace .ft-logo{width:300px;margin-bottom:24px}
