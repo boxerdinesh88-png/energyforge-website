@@ -7,6 +7,7 @@ a{color:var(--accent-d)}
 img{max-width:100%;height:auto}
 h1,h2,h3,h4{line-height:1.2;margin:0 0 .5em;font-weight:700;color:var(--ink)}
 h1{font-size:2.4rem}h2{font-size:1.8rem}h3{font-size:1.15rem}
+main h2{margin-bottom:20px}
 p{margin:0 0 1em}
 .ef-wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
 .skip{position:absolute;left:-999px;top:auto}.skip:focus{left:10px;top:10px;background:#fff;padding:6px 10px;z-index:99}
