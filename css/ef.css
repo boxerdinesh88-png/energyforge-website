@@ -447,3 +447,14 @@ main{overflow-x:clip}
 /* one calm easing for every hover */
 .btn-o,.btn-g,.btn,.ef-form button,.ef-actions a{transition-duration:.35s}
 .hx-pillars>div,.hx-icon,.sw-card,.ef-steps li,.ef-checks .ef-card{transition-duration:.45s;transition-timing-function:cubic-bezier(.16,1,.3,1)}
+
+/* faint line art behind the sections: process skid on the right, drilling rig and wellhead on the left.
+   Full strength in the page margins, faded behind the text column */
+.ef-sec{position:relative;isolation:isolate;background:#fff}
+.ef-sec::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;--edge:max(22px,calc(50% - 540px));
+  background:url(../images/bg-process.svg) right -150px top 30px/760px no-repeat;
+  -webkit-mask-image:linear-gradient(90deg,#000 var(--edge),rgba(0,0,0,.22) calc(var(--edge) + 50px),rgba(0,0,0,.22) calc(100% - var(--edge) - 50px),#000 calc(100% - var(--edge)));
+  mask-image:linear-gradient(90deg,#000 var(--edge),rgba(0,0,0,.22) calc(var(--edge) + 50px),rgba(0,0,0,.22) calc(100% - var(--edge) - 50px),#000 calc(100% - var(--edge)))}
+.ef-sec.alt::before{background:url(../images/bg-rig.svg) left -110px bottom -10px/600px no-repeat,url(../images/bg-process.svg) right -260px top 10px/700px no-repeat}
+@media (max-width:980px){.ef-sec::before{background-size:440px;background-position:right -110px top 10px}.ef-sec.alt::before{background:url(../images/bg-rig.svg) left -70px bottom -6px/360px no-repeat}}
+@media print{.ef-sec::before{content:none}}
